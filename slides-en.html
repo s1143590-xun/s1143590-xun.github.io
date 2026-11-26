@@ -1,0 +1,1410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SDGs Final Project Proposal Deck | Taiwan HEV / EV Carbon Comparator</title>
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-stage: #000000;
+      --bg-slide: #000000;
+      --bg-card: #1d1d1f;
+      --bg-card-alt: #0e0e0e;
+      --border: #333336;
+      --shadow-glass: rgb(40, 40, 40) 0px 0px 0px 1px;
+      --text-main: #f5f5f7;
+      --text-sub: #86868b;
+      --text-muted: #6e6e73;
+      --emerald: #30d158;
+      --emerald-soft: rgba(48, 209, 88, 0.14);
+      --sky: #2997ff;
+      --sky-soft: rgba(41, 151, 255, 0.14);
+      --rose: #86868b;
+      --rose-soft: rgba(134, 134, 139, 0.14);
+      --amber: #ffd500;
+      --amber-soft: rgba(255, 213, 0, 0.14);
+      --font-sans: "SF Pro", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --font-display: "SF Pro", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+      --font-rounded: "SF Pro Rounded", ui-rounded, "SF Pro", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: var(--font-display);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body, button, code, svg text {
+      font-family: var(--font-sans);
+      font-optical-sizing: auto;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg-stage);
+      color: var(--text-main);
+      user-select: none;
+    }
+
+    /* 16:9 Scaled Stage (1600 x 900 base canvas, Midnight Hardware Gallery) */
+    .viewport-wrapper {
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .deck-canvas {
+      width: 1600px;
+      height: 900px;
+      flex-shrink: 0;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      background: linear-gradient(#1d1d1f, #000000 288px);
+      border-radius: 28px;
+      box-shadow: rgb(40, 40, 40) 0px 0px 0px 1px;
+      overflow: hidden;
+      transform-origin: center center;
+      touch-action: pan-y;
+    }
+
+    .slides-track {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 900px;
+      display: flex;
+      will-change: transform;
+    }
+
+    .slide {
+      position: relative;
+      width: 1600px;
+      height: 900px;
+      flex-shrink: 0;
+      padding: 64px 84px 76px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Common Slide Header */
+    .slide-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-family: var(--font-rounded);
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      background: rgba(255, 255, 255, 0.075);
+      color: var(--text-sub);
+      border: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+      margin-bottom: 12px;
+    }
+
+    .slide-h2 {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+    }
+
+    .mono,
+    .big-stat-num {
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .c-bev { color: var(--emerald); }
+    .c-hev { color: var(--sky); }
+    .c-ice { color: var(--rose); }
+    .c-amber { color: var(--amber); }
+
+    .s-card {
+      background: var(--bg-card);
+      box-shadow: var(--shadow-glass);
+      border: none;
+      border-radius: 28px;
+      padding: 28px 30px;
+    }
+
+    /* Slide 1: Cover */
+    .cover-layout {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .cover-title {
+      font-family: var(--font-display);
+      font-optical-sizing: auto;
+      font-size: 66px;
+      font-weight: 600;
+      letter-spacing: -1.2px;
+      line-height: 1.06;
+      margin: 18px 0 24px;
+    }
+
+    .cover-sub {
+      font-size: 26px;
+      color: var(--text-sub);
+      font-weight: 500;
+      line-height: 1.5;
+      margin-bottom: 36px;
+    }
+
+    .team-box {
+      background: var(--bg-card);
+      box-shadow: var(--shadow-glass);
+      border: none;
+      border-radius: 28px;
+      padding: 20px 28px;
+      display: inline-flex;
+      gap: 38px;
+      align-items: center;
+    }
+
+    .team-item span {
+      display: block;
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .team-item strong {
+      font-size: 21px;
+      color: var(--text-main);
+    }
+
+    .cover-kpi-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .big-stat-card {
+      background: var(--bg-card);
+      box-shadow: var(--shadow-glass);
+      border: none;
+      border-left: 4px solid var(--emerald);
+      border-radius: 28px;
+      padding: 24px 28px;
+    }
+
+    .big-stat-num {
+      font-size: 50px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      margin: 6px 0;
+    }
+
+    /* Slide 2: Pain Points & SDGs */
+    .s2-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: stretch;
+    }
+
+    .sdg-row-card {
+      background: var(--bg-card);
+      box-shadow: var(--shadow-glass);
+      border: none;
+      border-radius: 28px;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    .sdg-square {
+      width: 78px;
+      height: 78px;
+      border-radius: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 800;
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.45);
+      flex-shrink: 0;
+    }
+
+    /* Slide 3: Site Map & Differentiators */
+    .sitemap-tree {
+      background: var(--bg-card);
+      box-shadow: var(--shadow-glass);
+      border: none;
+      border-radius: 28px;
+      padding: 28px 32px;
+      margin-bottom: 26px;
+    }
+
+    .sitemap-nodes {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .sm-node {
+      background: rgba(255, 255, 255, 0.05);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(104, 181, 150, 0.36);
+      border: none;
+      border-radius: 18px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .sm-node.roadmap-node {
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.22), inset 0 0 0 1px rgba(201, 176, 130, 0.38);
+    }
+
+    .diff-duo {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    /* Slide 4: Low-Fi Wireframe Drafts */
+    .wf-legend {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .wf-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 15px;
+      border-radius: 999px;
+      font-family: var(--font-rounded);
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .wf-done {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: none;
+      box-shadow: inset 0 0 0 1px rgba(104, 181, 150, 0.45);
+    }
+
+    .wf-plan {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1.5px dashed rgba(201, 176, 130, 0.62);
+    }
+
+    .wf-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    .wf-screen {
+      background: rgba(255, 255, 255, 0.035);
+      border: none;
+      box-shadow:
+        0 14px 30px rgba(0, 0, 0, 0.28),
+        inset 0 1px 0.5px rgba(255, 255, 255, 0.2),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wf-browser-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .wf-dots {
+      display: flex;
+      gap: 5px;
+    }
+    .wf-dots i {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.24);
+      display: block;
+    }
+
+    .wf-box {
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .wf-box.done {
+      background: rgba(104, 181, 150, 0.09);
+      border: none;
+      box-shadow: inset 0 0 0 1px rgba(104, 181, 150, 0.42);
+      color: #d6ede4;
+    }
+
+    .wf-box.plan {
+      background: rgba(201, 176, 130, 0.08);
+      border: 1.5px dashed rgba(201, 176, 130, 0.58);
+      color: #ece0cb;
+    }
+
+    /* Slide 5: Tech Stack & Gantt */
+    .s5-grid {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 0.85fr 1.35fr;
+      gap: 32px;
+      align-items: stretch;
+    }
+
+    .gantt-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0 12px;
+    }
+
+    .gantt-table th {
+      font-size: 15px;
+      color: var(--text-muted);
+      padding: 6px 8px;
+      text-align: center;
+    }
+
+    .gantt-table th:first-child {
+      text-align: left;
+      width: 240px;
+    }
+
+    .gantt-table td {
+      background: var(--bg-card-alt);
+      padding: 13px 10px;
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .gantt-table td:first-child {
+      border-radius: 10px 0 0 10px;
+      padding-left: 16px;
+    }
+
+    .gantt-table td:last-child {
+      border-radius: 0 10px 10px 0;
+    }
+
+    .g-bar {
+      height: 18px;
+      border-radius: 999px;
+    }
+    .g-bar.done { background: linear-gradient(90deg, #68b596, #7aa2c7); }
+    .g-bar.plan { background: linear-gradient(90deg, rgba(201, 176, 130, 0.55), rgba(201, 176, 130, 0.88)); }
+
+    /* Slide 6: Live Demo */
+    .demo-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 26px;
+    }
+
+    .demo-hero-cta {
+      background: var(--bg-card);
+      box-shadow: var(--shadow-glass);
+      border: none;
+      border-radius: 28px;
+      padding: 34px 42px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+
+    .btn-launch-demo {
+      background: #0071e3;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 20px;
+      font-weight: 600;
+      padding: 18px 36px;
+      border-radius: 170px;
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      touch-action: manipulation;
+      box-shadow: none;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-launch-demo:hover {
+      transform: scale(1.03);
+      background: #0077ed;
+    }
+
+    .btn-launch-demo:active {
+      transform: scale(0.96);
+      transition: transform 90ms ease-out;
+    }
+
+    .demo-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px;
+    }
+
+    .demo-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      color: #2997ff;
+      text-decoration: none;
+      font-size: 16px;
+      font-weight: 500;
+      box-shadow: rgb(110, 110, 115) 0px 0px 0px 1px;
+      padding: 8px 18px;
+      border-radius: 9999px;
+      background: transparent;
+      touch-action: manipulation;
+      transition: transform 90ms ease-out, background-color 0.18s ease;
+    }
+
+    .demo-link-pill:active {
+      transform: scale(0.96);
+    }
+
+    /* Slide 7: Summary */
+    .s7-trio {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 26px;
+      margin: 16px 0;
+    }
+
+    /* Minimal Bottom Bar & Progress */
+    .deck-footer {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 54px;
+      padding: 0 84px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+      color: var(--text-muted);
+      font-size: 15px;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ctrl-btn {
+      background: rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0.5px rgba(255, 255, 255, 0.35), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      border: none;
+      color: var(--text-sub);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      touch-action: manipulation;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: background-color 0.18s ease, color 0.18s ease, transform 90ms ease-out;
+    }
+
+    .ctrl-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+    }
+
+    .ctrl-btn:active {
+      transform: scale(0.96);
+    }
+
+    .progress-bar-bg {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 5px;
+      background: rgba(148, 163, 184, 0.15);
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      width: 14.28%;
+      background: linear-gradient(90deg, var(--emerald), var(--sky));
+      transition: width 0.25s ease;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .progress-bar-fill,
+      .btn-launch-demo,
+      .ctrl-btn {
+        transition: none;
+      }
+      .btn-launch-demo:hover {
+        transform: none;
+      }
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .s-card,
+      .sitemap-tree,
+      .demo-hero-cta,
+      .ctrl-btn,
+      .team-box,
+      .big-stat-card,
+      .sdg-row-card {
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        background: #1d1d1f !important;
+        box-shadow: rgb(40, 40, 40) 0px 0px 0px 1px;
+      }
+    }
+
+    @media (prefers-contrast: more) {
+      :root {
+        --text-sub: #f5f5f7;
+        --text-muted: rgba(245, 245, 247, 0.85);
+        --border: rgba(255, 255, 255, 0.45);
+      }
+      .s-card,
+      .sitemap-tree,
+      .demo-hero-cta,
+      .team-box,
+      .big-stat-card,
+      .sdg-row-card {
+        background: #0d111a !important;
+        box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.52);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="viewport-wrapper">
+    <div id="deckCanvas" class="deck-canvas">
+      <div id="slidesTrack" class="slides-track">
+
+      <!-- ==================================================================
+           Slide 1: Cover & Core Question
+           ================================================================== -->
+      <section class="slide" data-index="0">
+        <div class="cover-layout">
+          <div>
+            <span class="eyebrow"><i class="ri-earth-fill"></i> SDGs Sustainable Mobility Capstone Proposal</span>
+            <h1 class="cover-title">
+              In Taiwan, Is Going Electric<br />
+              <span class="c-bev">Instantly Cleaner?</span>
+            </h1>
+            <p class="cover-sub">
+              Taiwan Hybrid vs. EV Carbon &amp; Cost Comparator<br />
+              <span style="font-size:21px;color:var(--text-muted);">Combining 2026 Taipower grid mix, three hybrid architectures, and cradle-to-use battery lifecycle analytics</span>
+            </p>
+
+            <div class="team-box">
+              <div class="team-item">
+                <span>Presenter · Student ID</span>
+                <strong>賴勳勝 · 1143590</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="cover-kpi-stack">
+            <div class="big-stat-card" style="border-left-color:var(--sky);">
+              <div style="font-size:17px;color:var(--text-muted);font-weight:700;">2026 Taiwan Grid Emission Factor</div>
+              <div class="big-stat-num c-hev">0.467 <span style="font-size:22px;">kg CO₂e/kWh</span></div>
+              <div style="font-size:16px;color:var(--text-sub);">Over 75% thermal generation—EV charging is not zero-carbon</div>
+            </div>
+
+            <div class="big-stat-card" style="border-left-color:var(--amber);">
+              <div style="font-size:17px;color:var(--text-muted);font-weight:700;">60 kWh EV Upfront Battery Debt</div>
+              <div class="big-stat-num c-amber">~4.8 <span style="font-size:22px;">tonnes CO₂e</span></div>
+              <div style="font-size:16px;color:var(--text-sub);">A 0.9–1.1 kWh HEV Li-ion pack adds just 0.07–0.09 tonnes</div>
+            </div>
+
+            <div class="big-stat-card" style="border-left:3px solid var(--emerald);">
+              <div style="font-size:17px;color:var(--text-muted);font-weight:600;">Core Analytical Dimension</div>
+              <div style="font-size:28px;font-weight:700;letter-spacing:-0.015em;margin:6px 0;">ICE vs HEV vs BEV</div>
+              <div style="font-size:16px;color:var(--text-sub);">Pinpointing the true carbon break-even mileage</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Slide 2: Problem Statement & SDGs Alignment
+           ================================================================== -->
+      <section class="slide" data-index="1">
+        <div class="slide-top">
+          <div>
+            <span class="eyebrow">PROBLEM &amp; SDGs ALIGNMENT</span>
+            <h2 class="slide-h2">Zero Tailpipe ≠ Zero Carbon: Aligning Three UN SDGs</h2>
+          </div>
+        </div>
+
+        <div class="s2-grid">
+          <div class="s-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="font-size:22px;font-weight:700;letter-spacing:-0.01em;margin-bottom:14px;">
+                <i class="ri-flashlight-fill c-amber"></i> Three Local Blind Spots in Car Buying
+              </div>
+              <div style="background:rgba(0,0,0,0.28);border:1px solid var(--border);border-radius:16px;padding:20px;margin-bottom:18px;">
+                <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+                  <span style="font-size:17px;color:var(--text-sub);font-weight:600;">2026 Taipower Grid Carbon Intensity</span>
+                  <span class="mono c-hev" style="font-size:32px;font-weight:700;letter-spacing:-0.02em;">0.467 kg/kWh</span>
+                </div>
+                <div style="height:14px;border-radius:999px;overflow:hidden;display:flex;margin-bottom:10px;background:rgba(255,255,255,0.06);">
+                  <div style="width:42%;background:var(--sky);"></div>
+                  <div style="width:34%;background:var(--rose);"></div>
+                  <div style="width:16%;background:var(--emerald);"></div>
+                  <div style="width:8%;background:rgba(255,255,255,0.25);"></div>
+                </div>
+                <div style="display:flex;justify-content:space-between;font-size:14px;color:var(--text-muted);font-weight:600;">
+                  <span>LNG 42%</span><span>Coal 34%</span><span class="c-bev">Renewables 16%</span><span>Other 8%</span>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:14px;font-size:19px;font-weight:600;">
+              <div style="padding:14px 18px;background:var(--rose-soft);border-left:3px solid var(--rose);border-radius:14px;">
+                1. Ignoring battery debt: &lt;10,000 km/yr EVs may never pay back manufacturing CO₂
+              </div>
+              <div style="padding:14px 18px;background:var(--sky-soft);border-left:3px solid var(--sky);border-radius:14px;">
+                2. Confusing hybrid architectures: e-POWER, e:HEV &amp; THS differ across speeds
+              </div>
+              <div style="padding:14px 18px;background:var(--emerald-soft);border-left:3px solid var(--emerald);border-radius:14px;">
+                3. No single calculator using Taiwan official factors (Gas 2.263 / Grid 0.467)
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;justify-content:space-between;gap:20px;">
+            <div class="sdg-row-card" style="border-left:3px solid var(--amber);">
+              <div class="sdg-square" style="background:rgba(255,255,255,0.08);color:var(--text-main);box-shadow:inset 0 1px 0.5px rgba(255,255,255,0.22),inset 0 0 0 1px rgba(255,255,255,0.14);">
+                <span style="font-size:13px;letter-spacing:0.05em;">SDG</span><span style="font-size:34px;">7</span>
+              </div>
+              <div>
+                <h3 style="font-size:25px;font-weight:700;letter-spacing:-0.015em;margin-bottom:6px;">Affordable &amp; Clean Energy</h3>
+                <p style="font-size:18px;color:var(--text-sub);">Models Taiwan grid greening (0.467 → 0.350 → 0.200) and energy conversion gains.</p>
+              </div>
+            </div>
+
+            <div class="sdg-row-card" style="border-left:3px solid var(--rose);">
+              <div class="sdg-square" style="background:rgba(255,255,255,0.08);color:var(--text-main);box-shadow:inset 0 1px 0.5px rgba(255,255,255,0.22),inset 0 0 0 1px rgba(255,255,255,0.14);">
+                <span style="font-size:13px;letter-spacing:0.05em;">SDG</span><span style="font-size:34px;">11</span>
+              </div>
+              <div>
+                <h3 style="font-size:25px;font-weight:700;letter-spacing:-0.015em;margin-bottom:6px;">Sustainable Cities &amp; Clean Air</h3>
+                <p style="font-size:18px;color:var(--text-sub);">Eliminates dense urban intersection idling and PM2.5/NOₓ via regenerative braking.</p>
+              </div>
+            </div>
+
+            <div class="sdg-row-card" style="border-left:3px solid var(--emerald);">
+              <div class="sdg-square" style="background:rgba(255,255,255,0.08);color:var(--text-main);box-shadow:inset 0 1px 0.5px rgba(255,255,255,0.22),inset 0 0 0 1px rgba(255,255,255,0.14);">
+                <span style="font-size:13px;letter-spacing:0.05em;">SDG</span><span style="font-size:34px;">13</span>
+              </div>
+              <div>
+                <h3 style="font-size:25px;font-weight:700;letter-spacing:-0.015em;margin-bottom:6px;">Climate Action (Full Lifecycle LCA)</h3>
+                <p style="font-size:18px;color:var(--text-sub);">Replaces greenwashing with mileage-segmented guidance for real carbon cuts.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Slide 3: Site Map & Key Differentiators
+           ================================================================== -->
+      <section class="slide" data-index="2">
+        <div class="slide-top">
+          <div>
+            <span class="eyebrow">ARCHITECTURE &amp; CREATIVE HIGHLIGHTS</span>
+            <h2 class="slide-h2">Platform Scope: 5 Modules &amp; 2 Key Differentiators</h2>
+          </div>
+        </div>
+
+        <div style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+          <div class="sitemap-tree">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:22px;font-weight:800;"><i class="ri-mind-map c-bev"></i> Multi-View Information Architecture (Site Map)</span>
+            </div>
+            <div class="sitemap-nodes">
+              <div class="sm-node">
+                <div class="mono c-bev" style="font-size:15px;font-weight:800;">MODULE 01</div>
+                <div style="font-size:21px;font-weight:900;margin:6px 0;">Overview &amp; SDGs</div>
+                <div style="font-size:15px;color:var(--text-sub);">Scroll-scrubbed trajectory + TW grid/fuel baselines</div>
+              </div>
+              <div class="sm-node">
+                <div class="mono c-bev" style="font-size:15px;font-weight:800;">MODULE 02</div>
+                <div style="font-size:21px;font-weight:900;margin:6px 0;">Live Calculator</div>
+                <div style="font-size:15px;color:var(--text-sub);">3 presets + 7 sliders + dual charts + trees saved</div>
+              </div>
+              <div class="sm-node">
+                <div class="mono c-bev" style="font-size:15px;font-weight:800;">MODULE 03</div>
+                <div style="font-size:21px;font-weight:900;margin:6px 0;">Lineup &amp; Drivetrains</div>
+                <div style="font-size:15px;color:var(--text-sub);">7 Taiwan models + 4 animated SVG topologies</div>
+              </div>
+              <div class="sm-node">
+                <div class="mono c-bev" style="font-size:15px;font-weight:800;">MODULE 04</div>
+                <div style="font-size:21px;font-weight:900;margin:6px 0;">Break-Even Curve</div>
+                <div style="font-size:15px;color:var(--text-sub);">0–200k km LCA debt curve &amp; live scrubber</div>
+              </div>
+              <div class="sm-node roadmap-node">
+                <div class="mono c-amber" style="font-size:15px;font-weight:800;">MODULE 05</div>
+                <div style="font-size:21px;font-weight:900;margin:6px 0;">Methods &amp; Roadmap</div>
+                <div style="font-size:15px;color:var(--text-sub);">Harmonic formulas + official data + TCO plan</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="diff-duo">
+            <div class="s-card" style="border-left:3px solid var(--sky);">
+              <div style="font-size:16px;font-weight:700;color:var(--sky);margin-bottom:8px;">Highlight ① · Engineering-Grade Drivetrain Dissection</div>
+              <h3 style="font-size:27px;font-weight:700;letter-spacing:-0.015em;margin-bottom:10px;">Animated SVG Schematics: e-POWER vs. 5th-Gen THS vs. e:HEV</h3>
+              <p style="font-size:18px;color:var(--text-sub);">
+                Maps exact energy flows across Pure Series (no driveshaft), 5th-Gen Parallel-Shaft THS power-split, Honda Lock-Up Clutch, and Pure BEV across four driving conditions.
+              </p>
+            </div>
+
+            <div class="s-card" style="border-left:3px solid var(--emerald);">
+              <div style="font-size:16px;font-weight:700;color:var(--emerald);margin-bottom:8px;">Highlight ② · Cradle-to-Use Empirical Decision Engine</div>
+              <h3 style="font-size:27px;font-weight:700;letter-spacing:-0.015em;margin-bottom:10px;">Automatic Battery Debt Break-Even Solver</h3>
+              <p style="font-size:18px;color:var(--text-sub);">
+                Reveals that on Taiwan’s 0.467 grid, an EV beats gasoline around <strong class="c-hev">50,000 km</strong>—but takes roughly <strong class="c-amber">136,000+ km</strong> to beat a modern hybrid.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Slide 4: Low-Fi Wireframe Drafts (68% vs 32%)
+           ================================================================== -->
+      <section class="slide" data-index="3">
+        <div class="slide-top" style="margin-bottom:18px;">
+          <div>
+            <span class="eyebrow">WEBPAGE WIREFRAME DRAFTS</span>
+            <h2 class="slide-h2">Low-Fidelity Wireframes &amp; Implementation Scope</h2>
+          </div>
+          <div class="wf-legend">
+            <span class="wf-tag wf-done"><i class="ri-checkbox-circle-fill"></i> Done 65%+ (Solid Green)</span>
+            <span class="wf-tag wf-plan"><i class="ri-tools-fill"></i> Final Sprint 35% (Dashed Gold)</span>
+          </div>
+        </div>
+
+        <div class="wf-grid">
+          <div class="wf-screen">
+            <div class="wf-browser-bar">
+              <div class="wf-dots"><i></i><i></i><i></i></div>
+              <span>Page 1–2 · Calculator Core</span>
+            </div>
+            <div class="wf-box done">[Top Navbar] 5 Chapters + Theme Toggle</div>
+            <div class="wf-box done">[Scenario Pills] Urban / Highway / High-Km</div>
+            <div style="display:grid;grid-template-columns:0.9fr 1.1fr;gap:8px;flex:1;">
+              <div class="wf-box done" style="display:flex;flex-direction:column;justify-content:space-between;">
+                <span>[7 Live Sliders]</span>
+                <svg viewBox="0 0 100 70" width="100%" height="68">
+                  <line x1="6" y1="15" x2="94" y2="15" stroke="#7aa2c7" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="42" cy="15" r="5.5" fill="#68b596"/>
+                  <line x1="6" y1="36" x2="94" y2="36" stroke="#7aa2c7" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="68" cy="36" r="5.5" fill="#68b596"/>
+                  <line x1="6" y1="57" x2="94" y2="57" stroke="#7aa2c7" stroke-width="3.5" stroke-linecap="round"/>
+                  <circle cx="30" cy="57" r="5.5" fill="#68b596"/>
+                </svg>
+                <span style="font-size:11px;opacity:0.85;">Km / Yrs / City% / Rates</span>
+              </div>
+              <div class="wf-box done" style="display:flex;flex-direction:column;justify-content:space-between;">
+                <span>[Dual Bar Charts]</span>
+                <svg viewBox="0 0 110 75" width="100%" height="72">
+                  <rect x="12" y="14" width="20" height="54" rx="3" fill="#9499a6"/>
+                  <rect x="44" y="30" width="20" height="38" rx="3" fill="#7aa2c7"/>
+                  <rect x="76" y="42" width="20" height="26" rx="3" fill="#68b596"/>
+                  <line x1="6" y1="68" x2="104" y2="68" stroke="#737884" stroke-width="1.5"/>
+                </svg>
+                <span style="font-size:11px;opacity:0.85;">CO₂ + Spend + Trees</span>
+              </div>
+            </div>
+            <div class="wf-box plan">[Planned] Taipower Peak/Off-Peak TOU Scheduler</div>
+          </div>
+
+          <div class="wf-screen">
+            <div class="wf-browser-bar">
+              <div class="wf-dots"><i></i><i></i><i></i></div>
+              <span>Page 3 · Lineup &amp; Flow</span>
+            </div>
+            <div class="wf-box done" style="flex:1;">
+              <div style="margin-bottom:6px;">[7 Taiwan Vehicle Preset Cards]</div>
+              <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+                <div style="border:1px solid rgba(122,162,199,0.5);border-radius:6px;padding:6px;font-size:11px;">CC Hybrid<br/>23.5 km/L [Load]</div>
+                <div style="border:1px solid rgba(122,162,199,0.5);border-radius:6px;padding:6px;font-size:11px;">Civic e:HEV<br/>26.2 km/L [Load]</div>
+                <div style="border:1px solid rgba(122,162,199,0.5);border-radius:6px;padding:6px;font-size:11px;">e-POWER<br/>24.4 km/L [Load]</div>
+                <div style="border:1px solid rgba(104,181,150,0.5);border-radius:6px;padding:6px;font-size:11px;">Model Y / n7<br/>7.1 km/kWh [Load]</div>
+              </div>
+            </div>
+            <div class="wf-box done">
+              <div>[4 SVG Topologies] 4 Driving Modes (THS / e:HEV)</div>
+              <svg viewBox="0 0 200 48" width="100%" height="46">
+                <path d="M 28 20 L 82 8" stroke="#c9b082" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+                <rect x="82" y="3" width="36" height="10" rx="3" stroke="#c9b082" fill="rgba(201,176,130,0.12)" stroke-width="1.2"/>
+                <path d="M 118 8 L 172 20" stroke="#c9b082" stroke-width="1.5" stroke-dasharray="3 2" fill="none"/>
+                <rect x="6" y="20" width="44" height="22" rx="4" stroke="#9499a6" fill="none" stroke-width="1.5"/>
+                <line x1="52" y1="31" x2="76" y2="31" stroke="#7aa2c7" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <rect x="78" y="20" width="44" height="22" rx="4" stroke="#7aa2c7" fill="none" stroke-width="1.5"/>
+                <line x1="124" y1="31" x2="148" y2="31" stroke="#68b596" stroke-width="1.8" stroke-dasharray="4 3"/>
+                <rect x="150" y="20" width="44" height="22" rx="4" stroke="#68b596" fill="none" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="wf-box plan">[Planned] Summer A/C &amp; Hill Grade Toggle</div>
+          </div>
+
+          <div class="wf-screen">
+            <div class="wf-browser-bar">
+              <div class="wf-dots"><i></i><i></i><i></i></div>
+              <span>Page 4 · Break-Even</span>
+            </div>
+            <div class="wf-box done">[Sliders] Battery 60–110 + Grid Scenarios</div>
+            <div class="wf-box done">[KPI Dual Cards] Break-Even vs. HEV / ICE</div>
+            <div class="wf-box done" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <span>[0–200k km Cumulative CO₂ Curve]</span>
+              <svg viewBox="0 0 200 95" width="100%" height="92">
+                <line x1="16" y1="82" x2="190" y2="82" stroke="#737884" stroke-width="1.5"/>
+                <line x1="16" y1="10" x2="16" y2="82" stroke="#737884" stroke-width="1.5"/>
+                <line x1="16" y1="68" x2="186" y2="12" stroke="#9499a6" stroke-width="2"/>
+                <line x1="16" y1="67" x2="186" y2="34" stroke="#7aa2c7" stroke-width="2"/>
+                <line x1="16" y1="48" x2="186" y2="26" stroke="#68b596" stroke-width="2.5"/>
+                <line x1="132" y1="12" x2="132" y2="82" stroke="#c9b082" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <circle cx="132" cy="44" r="4.5" fill="#c9b082"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="wf-screen">
+            <div class="wf-browser-bar">
+              <div class="wf-dots"><i></i><i></i><i></i></div>
+              <span>Page 5 · Methods &amp; TCO</span>
+            </div>
+            <div class="wf-box done">[Published] Harmonic Equations + Official Sources</div>
+            <div class="wf-box plan" style="flex:1;display:flex;flex-direction:column;justify-content:space-between;">
+              <div>[Final Core] Total Cost of Ownership Chart</div>
+              <svg viewBox="0 0 200 84" width="100%" height="78">
+                <rect x="22" y="18" width="34" height="22" fill="#9499a6" opacity="0.8"/>
+                <rect x="22" y="42" width="34" height="30" fill="#c9b082" opacity="0.72"/>
+                <rect x="82" y="26" width="34" height="16" fill="#7aa2c7" opacity="0.8"/>
+                <rect x="82" y="44" width="34" height="28" fill="#c9b082" opacity="0.72"/>
+                <rect x="142" y="14" width="34" height="14" fill="#68b596" opacity="0.8"/>
+                <rect x="142" y="30" width="34" height="42" fill="#c9b082" opacity="0.72"/>
+                <line x1="10" y1="73" x2="190" y2="73" stroke="#c9b082" stroke-width="1.5" stroke-dasharray="4 2"/>
+              </svg>
+              <div style="font-size:11px;">Depreciation + Service + Taxes</div>
+            </div>
+            <div class="wf-box plan">[Planned] Personalized Scorecard PNG Export</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Slide 5: Tech Stack & Sprint Schedule
+           ================================================================== -->
+      <section class="slide" data-index="4">
+        <div class="slide-top">
+          <div>
+            <span class="eyebrow">TECH STACK &amp; SPRINT SCHEDULE</span>
+            <h2 class="slide-h2">Zero-Build Architecture &amp; Weekly Sprint Plan</h2>
+          </div>
+        </div>
+
+        <div class="s5-grid">
+          <div class="s-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="font-size:23px;font-weight:700;letter-spacing:-0.015em;margin-bottom:10px;">
+              <i class="ri-code-s-slash-line c-hev"></i> Lightweight, Reliable Frontend Stack
+            </div>
+            <div style="display:flex;flex-direction:column;gap:16px;">
+              <div style="background:var(--bg-card-alt);padding:16px;border-radius:14px;border-left:3px solid var(--emerald);">
+                <div style="font-size:18px;font-weight:700;">HTML5 + CSS Variable Dual Themes</div>
+                <div style="font-size:15px;color:var(--text-sub);">Instant Dark Gallery / High-Contrast Classroom toggle &amp; RWD</div>
+              </div>
+              <div style="background:var(--bg-card-alt);padding:16px;border-radius:14px;border-left:3px solid var(--sky);">
+                <div style="font-size:18px;font-weight:700;">Modular Vanilla JS Physics Engine</div>
+                <div style="font-size:15px;color:var(--text-sub);">Cleanly separated <code>data.js</code> / <code>calculator.js</code> / <code>app.js</code></div>
+              </div>
+              <div style="background:var(--bg-card-alt);padding:16px;border-radius:14px;border-left:3px solid var(--amber);">
+                <div style="font-size:18px;font-weight:700;">Chart.js 4.4 + Custom Break-Even Plugin</div>
+                <div style="font-size:15px;color:var(--text-sub);">Live scrubbed crossover callouts + SVG energy-flow diagrams</div>
+              </div>
+              <div style="background:var(--bg-card-alt);padding:16px;border-radius:14px;border-left:3px solid var(--rose);">
+                <div style="font-size:18px;font-weight:700;">Official Taiwan Government Datasets</div>
+                <div style="font-size:15px;color:var(--text-sub);">Taipower 2026 grid, MOEA fuel guide &amp; MOENV factors</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="s-card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:23px;font-weight:700;letter-spacing:-0.015em;"><i class="ri-calendar-todo-line c-bev"></i> Development Gantt Chart (W10–W17)</span>
+              <span class="mono c-bev" style="font-size:16px;font-weight:700;">▲ Current: W13 Proposal (68% Done)</span>
+            </div>
+
+            <table class="gantt-table">
+              <thead>
+                <tr>
+                  <th>Milestone Task</th>
+                  <th>W10–W11</th>
+                  <th>W12–W13 (Now)</th>
+                  <th>W14</th>
+                  <th>W15</th>
+                  <th>W16–W17</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>1. Official Datasets &amp; LCA Math Model</td>
+                  <td colspan="2"><div class="g-bar done"></div></td>
+                  <td></td><td></td><td></td>
+                </tr>
+                <tr>
+                  <td>2. Live Comparator &amp; 7-Car Database</td>
+                  <td colspan="2"><div class="g-bar done"></div></td>
+                  <td></td><td></td><td></td>
+                </tr>
+                <tr>
+                  <td>3. SVG Topologies &amp; Break-Even Chart</td>
+                  <td></td>
+                  <td><div class="g-bar done"></div></td>
+                  <td></td><td></td><td></td>
+                </tr>
+                <tr>
+                  <td>4. Taipower TOU Rates &amp; A/C Load</td>
+                  <td></td><td></td>
+                  <td colspan="2"><div class="g-bar plan"></div></td>
+                  <td></td>
+                </tr>
+                <tr>
+                  <td>5. Tax, Service &amp; Depreciation TCO</td>
+                  <td></td><td></td><td></td>
+                  <td colspan="2"><div class="g-bar plan"></div></td>
+                </tr>
+                <tr>
+                  <td>6. Scorecard Export &amp; Field Validation</td>
+                  <td></td><td></td><td></td><td></td>
+                  <td><div class="g-bar plan"></div></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="display:flex;gap:24px;font-size:15px;color:var(--text-muted);font-weight:700;">
+              <span><i class="ri-checkbox-blank-circle-fill c-bev"></i> Teal/Blue: Completed in Midterm Prototype (68%)</span>
+              <span><i class="ri-checkbox-blank-circle-fill c-amber"></i> Amber: Final Sprint Extensions (32%)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Slide 6: Live Demo Launchpad
+           ================================================================== -->
+      <section class="slide" data-index="5">
+        <div class="slide-top">
+          <div>
+            <span class="eyebrow">LIVE PROTOTYPE DEMONSTRATION</span>
+            <h2 class="slide-h2">Interactive Demo: Two Contrasting Commuter Profiles</h2>
+          </div>
+        </div>
+
+        <div class="demo-center">
+          <div class="demo-hero-cta">
+            <div>
+              <div class="mono c-bev" style="font-size:17px;font-weight:700;letter-spacing:0.03em;margin-bottom:6px;">READY FOR LIVE DEMO · 68% FUNCTIONAL PROTOTYPE</div>
+              <h3 style="font-size:36px;font-weight:750;letter-spacing:-0.02em;margin-bottom:8px;">Taiwan HEV / EV Carbon Comparator</h3>
+              <p style="font-size:20px;color:var(--text-sub);">Launch the live interactive app in a new tab to test real-time slider calculations and the break-even curve</p>
+            </div>
+            <a href="index-en.html#comparator" target="_blank" rel="noopener" class="btn-launch-demo">
+              <i class="ri-external-link-line"></i> Launch Interactive App
+            </a>
+          </div>
+
+          <div class="demo-cards">
+            <div class="s-card" style="border-top:3px solid var(--sky);">
+              <div class="mono c-hev" style="font-size:15px;font-weight:700;letter-spacing:0.03em;">DEMO SCENARIO 01 · COUNTER-INTUITIVE INSIGHT</div>
+              <h3 style="font-size:27px;font-weight:700;letter-spacing:-0.015em;margin:8px 0 12px;">Urban Low-Mileage Commuter (8,000 km/yr)</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:18px;color:var(--text-sub);">
+                <li>• Parameters: <strong>8,000 km/yr · 8 Years · 80% City Driving</strong></li>
+                <li>• Takeaway: 64,000 km total sits well below EV break-even (~140k km)—<strong>the HEV finishes with lower total lifecycle carbon!</strong></li>
+              </ul>
+              <a href="index-en.html?demo=urban_low#comparator" target="_blank" rel="noopener" class="demo-link-pill">
+                <i class="ri-play-circle-line"></i> Load Scenario 01 Live
+              </a>
+            </div>
+
+            <div class="s-card" style="border-top:3px solid var(--emerald);">
+              <div class="mono c-bev" style="font-size:15px;font-weight:700;letter-spacing:0.03em;">DEMO SCENARIO 02 · BREAK-EVEN REVERSAL</div>
+              <h3 style="font-size:27px;font-weight:700;letter-spacing:-0.015em;margin:8px 0 12px;">High-Mileage Regional Commuter (32,000 km/yr)</h3>
+              <ul style="list-style:none;display:flex;flex-direction:column;gap:8px;font-size:18px;color:var(--text-sub);">
+                <li>• Parameters: <strong>32,000 km/yr · Opens Module 04 Break-Even Curve</strong></li>
+                <li>• Takeaway: Clears battery carbon debt by <strong>early Year 4 (~130k km)</strong>, saving NT$450k+ in 10-yr fuel—plus test 2030 clean-grid impact!</li>
+              </ul>
+              <a href="index-en.html?demo=high_mileage#lifecycle" target="_blank" rel="noopener" class="demo-link-pill">
+                <i class="ri-line-chart-line"></i> Load Scenario 02 Break-Even
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================================================================
+           Slide 7: Conclusion & Impact
+           ================================================================== -->
+      <section class="slide" data-index="6">
+        <div class="slide-top">
+          <div>
+            <span class="eyebrow">CONCLUSION &amp; IMPACT</span>
+            <h2 class="slide-h2">Conclusion: Local Data for Smarter Low-Carbon Mobility</h2>
+          </div>
+        </div>
+
+        <div class="s7-trio">
+          <div class="s-card" style="border-top:3px solid var(--emerald);">
+            <div class="mono c-bev" style="font-size:42px;font-weight:700;letter-spacing:-0.03em;margin-bottom:8px;">68%</div>
+            <h3 style="font-size:24px;font-weight:700;letter-spacing:-0.015em;margin-bottom:10px;">Live Interactive Prototype</h3>
+            <p style="font-size:18px;color:var(--text-sub);">
+              5 modules, 7 Taiwan models, 4 animated SVG drivetrains, and the break-even solver are live today.
+            </p>
+          </div>
+
+          <div class="s-card" style="border-top:3px solid var(--sky);">
+            <div class="mono c-hev" style="font-size:42px;font-weight:700;letter-spacing:-0.03em;margin-bottom:8px;">32%</div>
+            <h3 style="font-size:24px;font-weight:700;letter-spacing:-0.015em;margin-bottom:10px;">Real-World Cost Depth Next</h3>
+            <p style="font-size:18px;color:var(--text-sub);">
+              Final sprint adds Taipower TOU electricity rates, summer A/C load factors, and depreciation TCO.
+            </p>
+          </div>
+
+          <div class="s-card" style="border-top:3px solid var(--amber);">
+            <div class="mono c-amber" style="font-size:42px;font-weight:700;letter-spacing:-0.025em;margin-bottom:8px;">SDG 7·11·13</div>
+            <h3 style="font-size:24px;font-weight:700;letter-spacing:-0.015em;margin-bottom:10px;">Match Powertrain to Mileage</h3>
+            <p style="font-size:18px;color:var(--text-sub);">
+              Hybrids maximize cuts for low-mileage city commuters; EVs maximize clean kilometers for high-mileage drivers.
+            </p>
+          </div>
+        </div>
+
+        <div class="s-card" style="text-align:center;padding:34px;box-shadow:var(--shadow-glass), inset 0 0 0 1px rgba(255,255,255,0.16);">
+          <p style="font-size:31px;font-weight:700;letter-spacing:-0.018em;margin-bottom:10px;">
+            “There is no single cleanest car—only the <span class="c-bev">powertrain matched to your mileage and grid</span>.”
+          </p>
+          <p style="font-size:19px;color:var(--text-muted);font-weight:600;">
+            Thank you for listening · Questions &amp; Discussion Welcome (Q &amp; A)
+          </p>
+        </div>
+      </section>
+
+      </div> <!-- /#slidesTrack -->
+
+      <!-- Minimal Bottom Controls & Progress Bar -->
+      <footer class="deck-footer">
+        <div class="mono" style="font-weight:600;">
+          SDGs Proposal · Taiwan HEV/BEV Carbon Comparator
+        </div>
+        <div class="deck-controls">
+          <button type="button" class="ctrl-btn" id="btnPrev" title="Previous Slide (←)">←</button>
+          <span id="slideCounter" class="mono" style="min-width:68px;text-align:center;font-weight:700;color:var(--text-main);">01 / 07</span>
+          <button type="button" class="ctrl-btn" id="btnNext" title="Next Slide (→ / Space)">→</button>
+          <a href="slides.html" class="ctrl-btn" style="text-decoration:none;" title="切換至繁體中文簡報">繁中</a>
+          <button type="button" class="ctrl-btn" id="btnFullscreen" title="Toggle Fullscreen (F)">[F] Fullscreen</button>
+        </div>
+      </footer>
+
+      <div class="progress-bar-bg">
+        <div id="progressFill" class="progress-bar-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/liquid-glass.js"></script>
+  <script>
+    (function () {
+      const canvas = document.getElementById('deckCanvas');
+      const track = document.getElementById('slidesTrack');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const counter = document.getElementById('slideCounter');
+      const progress = document.getElementById('progressFill');
+      const slideGlassMap = new Map();
+
+      const SLIDE_W = 1600;
+      const SLIDE_COUNT = slides.length;
+      const MIN_X = -(SLIDE_COUNT - 1) * SLIDE_W;
+
+      let current = 0;
+      let currentScale = 1;
+
+      let trackX = 0;
+      let trackVx = 0;
+      let targetTrackX = 0;
+      let springDamping = 1.0;
+      let springOmega = (2 * Math.PI) / 0.38;
+      let springRafId = null;
+      let lastSpringTime = 0;
+
+      function prefersReducedMotion() {
+        return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      }
+
+      function rubberband(overshoot, dimension, constant = 0.55) {
+        return (overshoot * dimension * constant) / (dimension + constant * Math.abs(overshoot));
+      }
+
+      function project(initialVelocity, decelerationRate = 0.992) {
+        return (initialVelocity / 1000) * decelerationRate / (1 - decelerationRate);
+      }
+
+      function applyTrackTransform() {
+        track.style.transform = `translate3d(${trackX.toFixed(2)}px, 0, 0)`;
+      }
+
+      function stopSpring() {
+        if (springRafId) {
+          cancelAnimationFrame(springRafId);
+          springRafId = null;
+        }
+      }
+
+      function springTick(now) {
+        const rawDt = Math.min((now - lastSpringTime) / 1000, 0.032);
+        lastSpringTime = now;
+        const subSteps = Math.max(1, Math.ceil(rawDt / 0.012));
+        const dt = rawDt / subSteps;
+
+        for (let i = 0; i < subSteps; i++) {
+          const acc = -2 * springDamping * springOmega * trackVx - springOmega * springOmega * (trackX - targetTrackX);
+          trackVx += acc * dt;
+          trackX += trackVx * dt;
+        }
+
+        applyTrackTransform();
+
+        if (Math.abs(trackX - targetTrackX) < 0.35 && Math.abs(trackVx) < 3) {
+          trackX = targetTrackX;
+          trackVx = 0;
+          applyTrackTransform();
+          springRafId = null;
+          return;
+        }
+        springRafId = requestAnimationFrame(springTick);
+      }
+
+      function animateTrackTo(targetX, initialVelocity, dampingRatio = 1.0, response = 0.38) {
+        targetTrackX = targetX;
+        springDamping = dampingRatio;
+        springOmega = (2 * Math.PI) / response;
+        if (initialVelocity !== undefined) {
+          trackVx = initialVelocity;
+        }
+        if (!springRafId) {
+          lastSpringTime = performance.now();
+          springRafId = requestAnimationFrame(springTick);
+        }
+      }
+
+      function fitStage() {
+        const scaleX = window.innerWidth / SLIDE_W;
+        const scaleY = window.innerHeight / 900;
+        currentScale = Math.min(scaleX, scaleY);
+        canvas.style.transform = `translate(-50%, -50%) scale(${currentScale})`;
+      }
+
+      function goTo(index, opts = {}) {
+        current = Math.max(0, Math.min(SLIDE_COUNT - 1, index));
+        slides.forEach((s, i) => {
+          s.inert = i !== current;
+        });
+        canvas.scrollLeft = 0;
+        counter.textContent = `${String(current + 1).padStart(2, '0')} / 0${SLIDE_COUNT}`;
+        progress.style.width = `${((current + 1) / SLIDE_COUNT) * 100}%`;
+
+        const nextTargetX = -current * SLIDE_W;
+        if (opts.immediate || prefersReducedMotion()) {
+          stopSpring();
+          trackX = nextTargetX;
+          trackVx = 0;
+          applyTrackTransform();
+        } else {
+          animateTrackTo(
+            nextTargetX,
+            opts.velocity !== undefined ? opts.velocity : trackVx,
+            opts.momentum ? 0.86 : 1.0,
+            0.38
+          );
+        }
+
+        requestAnimationFrame(() => {
+          slides[current].querySelectorAll('*').forEach(el => {
+            const inst = slideGlassMap.get(el);
+            if (inst) inst.refresh();
+          });
+        });
+      }
+
+      let activePointerId = null;
+      let startClientX = 0;
+      let startClientY = 0;
+      let startTrackX = 0;
+      let dragging = false;
+      let samples = [];
+
+      canvas.addEventListener('pointerdown', e => {
+        if (e.button !== 0 || e.target.closest('a, button')) return;
+        activePointerId = e.pointerId;
+        startClientX = e.clientX;
+        startClientY = e.clientY;
+        startTrackX = trackX;
+        dragging = false;
+        samples = [{ x: trackX, t: performance.now() }];
+      });
+
+      canvas.addEventListener('pointermove', e => {
+        if (e.pointerId !== activePointerId) return;
+        const scale = currentScale || 1;
+        const dx = (e.clientX - startClientX) / scale;
+        const dy = (e.clientY - startClientY) / scale;
+
+        if (!dragging) {
+          if (Math.hypot(dx, dy) <= 8) return;
+          if (Math.abs(dx) > Math.abs(dy)) {
+            dragging = true;
+            stopSpring();
+            trackVx = 0;
+            startTrackX = trackX;
+            startClientX = e.clientX;
+            try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+          } else {
+            activePointerId = null;
+            return;
+          }
+        }
+
+        const dragDx = (e.clientX - startClientX) / scale;
+        const rawX = startTrackX + dragDx;
+        if (rawX > 0) {
+          trackX = rubberband(rawX, SLIDE_W, 0.55);
+        } else if (rawX < MIN_X) {
+          trackX = MIN_X + rubberband(rawX - MIN_X, SLIDE_W, 0.55);
+        } else {
+          trackX = rawX;
+        }
+        applyTrackTransform();
+
+        const now = performance.now();
+        samples.push({ x: trackX, t: now });
+        while (samples.length > 2 && now - samples[0].t > 85) {
+          samples.shift();
+        }
+      });
+
+      function finishDrag(e) {
+        if (e.pointerId !== activePointerId) return;
+        activePointerId = null;
+        if (canvas.hasPointerCapture && canvas.hasPointerCapture(e.pointerId)) {
+          try { canvas.releasePointerCapture(e.pointerId); } catch (_) {}
+        }
+        if (!dragging) return;
+        dragging = false;
+
+        const first = samples[0];
+        const last = samples[samples.length - 1];
+        const dt = Math.max((last.t - first.t) / 1000, 0.016);
+        const vx = (last.x - first.x) / dt;
+        const projected = trackX + project(vx, 0.992);
+        const nextIndex = Math.max(0, Math.min(SLIDE_COUNT - 1, Math.round(-projected / SLIDE_W)));
+
+        goTo(nextIndex, { velocity: vx, momentum: true });
+      }
+
+      canvas.addEventListener('pointerup', finishDrag);
+      canvas.addEventListener('pointercancel', finishDrag);
+
+      function toggleFullScreen() {
+        if (!document.fullscreenElement) {
+          document.documentElement.requestFullscreen?.();
+        } else {
+          document.exitFullscreen?.();
+        }
+      }
+
+      document.getElementById('btnPrev').addEventListener('click', () => goTo(current - 1));
+      document.getElementById('btnNext').addEventListener('click', () => goTo(current + 1));
+      document.getElementById('btnFullscreen').addEventListener('click', toggleFullScreen);
+
+      window.addEventListener('keydown', e => {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ' || e.key === 'PageDown') {
+          e.preventDefault();
+          goTo(current + 1);
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'PageUp') {
+          e.preventDefault();
+          goTo(current - 1);
+        } else if (e.key === 'Home') {
+          goTo(0);
+        } else if (e.key === 'End') {
+          goTo(SLIDE_COUNT - 1);
+        } else if (e.key === 'f' || e.key === 'F') {
+          e.preventDefault();
+          toggleFullScreen();
+        }
+      });
+
+      window.addEventListener('resize', fitStage);
+      fitStage();
+      goTo(0, { immediate: true });
+    })();
+  </script>
+</body>
+</html>
